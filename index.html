@@ -38,13 +38,16 @@
       --shadow: 0 24px 70px rgba(46, 75, 124, .12);
       --glow: 0 0 55px rgba(77, 130, 255, .11);
     }
+    [data-theme="light"] body {
+      background: linear-gradient(rgba(244, 247, 252, .72), rgba(244, 247, 252, .82)), url("senz-background.png") center top / cover fixed, var(--bg);
+    }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
       margin: 0; font-family: Inter, sans-serif; color: var(--text);
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(51, 103, 198, .17), transparent 48%),
-        radial-gradient(ellipse at 90% 38%, rgba(117, 86, 220, .08), transparent 35%),
+        linear-gradient(rgba(7, 10, 24, .48), rgba(7, 10, 24, .62)),
+        url("senz-background.png") center top / cover fixed,
         var(--bg);
       transition: background .35s ease, color .35s ease;
       overflow-x: hidden;

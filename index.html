@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <meta name="description" content="SENZ — Personal portfolio, projects, and social links." />
+  <title>SENZ — Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --bg-soft: #0d1424;
+      --surface: rgba(17, 27, 48, .72);
+      --surface-strong: #111b30;
+      --text: #edf3ff;
+      --muted: #9baac2;
+      --line: rgba(117, 157, 231, .19);
+      --accent: #79a9ff;
+      --accent-2: #9b8cff;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .28);
+      --glow: 0 0 55px rgba(77, 130, 255, .13);
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f7fc;
+      --bg-soft: #eaf0fa;
+      --surface: rgba(255, 255, 255, .78);
+      --surface-strong: #fff;
+      --text: #17233a;
+      --muted: #65748d;
+      --line: rgba(72, 111, 184, .2);
+      --accent: #386fd1;
+      --accent-2: #735bd7;
+      --shadow: 0 24px 70px rgba(46, 75, 124, .12);
+      --glow: 0 0 55px rgba(77, 130, 255, .11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; font-family: Inter, sans-serif; color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(51, 103, 198, .17), transparent 48%),
+        radial-gradient(ellipse at 90% 38%, rgba(117, 86, 220, .08), transparent 35%),
+        var(--bg);
+      transition: background .35s ease, color .35s ease;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .17; z-index: -1;
+      background-image: linear-gradient(rgba(130,160,210,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(130,160,210,.035) 1px, transparent 1px);
+      background-size: 54px 54px; mask-image: linear-gradient(to bottom, black, transparent 75%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .topbar {
+      height: 72px; position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      width: min(1120px, calc(100% - 40px)); height: 100%; margin: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 22px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; font-size: 19px; }
+    .brand-mark {
+      width: 37px; height: 37px; display: grid; place-items: center; border-radius: 13px;
+      color: white; font-size: 13px; letter-spacing: -.05em;
+      background: linear-gradient(140deg, #79b5ff, #6558d9);
+      box-shadow: 0 5px 24px rgba(93, 133, 255, .35);
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn, .lang-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      height: 39px; border-radius: 12px; cursor: pointer; transition: .2s ease;
+    }
+    .icon-btn { width: 40px; display: grid; place-items: center; font-size: 17px; }
+    .lang-btn { padding: 0 13px; font-size: 12px; font-weight: 700; }
+    .icon-btn:hover, .lang-btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--glow); }
+    .menu-btn { display: none; }
+    main { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .hero { min-height: 610px; display: grid; place-items: center; text-align: center; padding: 100px 0 90px; position: relative; }
+    .hero::before {
+      content: ""; position: absolute; width: 430px; height: 430px; border-radius: 50%;
+      background: rgba(75, 126, 255, .12); filter: blur(100px); z-index: -1;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid var(--line);
+      border-radius: 99px; background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #57d6a0; box-shadow: 0 0 12px #57d6a0; }
+    h1 { margin: 26px 0 15px; font-size: clamp(52px, 9vw, 92px); line-height: .98; letter-spacing: -.075em; font-weight: 800; }
+    .gradient-text { background: linear-gradient(100deg, #f1f6ff 8%, #8bb7ff 48%, #a89aff 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    [data-theme="light"] .gradient-text { background-image: linear-gradient(100deg, #1b2c4b 8%, #386fd1 55%, #735bd7 92%); }
+    .hero p { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: clamp(15px, 2vw, 18px); line-height: 1.85; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 13px; padding: 13px 19px; font-size: 13px; font-weight: 700; border: 1px solid var(--line); transition: transform .22s, box-shadow .22s, border-color .22s; }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--glow); border-color: var(--accent); }
+    .btn-primary { border: 0; color: #08101f; background: linear-gradient(110deg, #9ac5ff, #9b91ff); box-shadow: 0 9px 30px rgba(104, 139, 255, .23); }
+    .btn-ghost { background: var(--surface); color: var(--text); }
+    .scroll-note { position: absolute; bottom: 28px; color: var(--muted); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    section { padding: 72px 0; }
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .18em; font-size: 10px; font-weight: 800; }
+    h2 { margin: 12px 0 10px; font-size: clamp(29px, 4vw, 39px); letter-spacing: -.055em; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 14px; line-height: 1.7; }
+    .about-card {
+      max-width: 900px; margin: auto; padding: 38px 42px; border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--surface-strong) 85%, transparent));
+      box-shadow: var(--shadow), var(--glow); position: relative; overflow: hidden;
+    }
+    .about-card::after { content: ""; position: absolute; width: 190px; height: 190px; right: -100px; top: -110px; background: var(--accent); opacity: .12; filter: blur(70px); }
+    .about-card h3 { text-align: center; font-size: 22px; letter-spacing: -.04em; margin: 0 0 23px; }
+    .about-card .rule { height: 1px; background: var(--line); margin-bottom: 25px; }
+    .about-card p { color: var(--muted); font-size: 14px; line-height: 1.95; margin: 0 0 13px; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 900px; margin: 18px auto 0; }
+    .stat { padding: 19px; text-align: center; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .stat strong { display: block; font-size: 21px; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .project-card {
+      min-height: 230px; padding: 23px; border: 1px solid var(--line); border-radius: 19px;
+      background: var(--surface); box-shadow: 0 12px 45px rgba(0,0,0,.08); transition: transform .25s, border-color .25s, box-shadow .25s;
+      display: flex; flex-direction: column; overflow: hidden; position: relative;
+    }
+    .project-card:hover { transform: translateY(-7px); border-color: color-mix(in srgb, var(--accent) 65%, var(--line)); box-shadow: var(--shadow), var(--glow); }
+    .project-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(140deg, rgba(121,169,255,.22), rgba(155,140,255,.16)); border: 1px solid var(--line); font-size: 19px; }
+    .project-card h3 { margin: 22px 0 8px; font-size: 16px; }
+    .project-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .project-tag { margin-top: auto; padding-top: 19px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .social-link { min-width: 150px; display: flex; align-items: center; gap: 11px; padding: 14px 17px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: .22s; }
+    .social-link:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--glow); }
+    .social-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--bg-soft); }
+    .social-link strong { display: block; font-size: 12px; }
+    .social-link small { color: var(--muted); font-size: 10px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 20px; color: var(--muted); text-align: center; font-size: 11px; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      .nav { width: min(100% - 28px, 1120px); }
+      .nav-links { display: none; position: absolute; top: 71px; left: 14px; right: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-strong); flex-direction: column; gap: 18px; align-items: flex-start; box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: grid; }
+      main { width: min(100% - 30px, 1120px); }
+      .hero { min-height: 560px; padding: 80px 0; }
+      section { padding: 58px 0; }
+      .about-card { padding: 27px 23px; }
+      .projects { grid-template-columns: 1fr; }
+      .project-card { min-height: 195px; }
+    }
+    @media (max-width: 430px) {
+      .brand { font-size: 17px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .lang-btn { height: 36px; padding: 0 10px; }
+      .icon-btn { height: 36px; width: 36px; }
+      .stats { gap: 8px; }
+      .stat { padding: 14px 7px; }
+      .stat strong { font-size: 18px; }
+      .stat span { font-size: 9px; }
+      .social-link { min-width: calc(50% - 7px); padding: 12px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="SENZ home"><span class="brand-mark">SZ</span><span>SENZ</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about" data-id="navAbout">Tentang Saya</a>
+        <a href="#projects" data-id="navProjects">Proyek</a>
+        <a href="#social" data-id="navSocial">Media Sosial</a>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langBtn" aria-label="Change language">◎ &nbsp; ID</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle color theme"><span id="themeIcon">☼</span></button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="reveal visible">
+        <div class="eyebrow"><span class="status-dot"></span><span data-id="eyebrow">PORTOFOLIO PERSONAL</span></div>
+        <h1><span data-id="heroHello">Halo, saya</span><br><span class="gradient-text">SENZ.</span></h1>
+        <p data-id="heroDesc">Kreator digital yang suka membangun ide menjadi sesuatu yang nyata. Jelajahi profil, karya, dan hal-hal yang sedang saya kerjakan.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects"><span data-id="viewWork">Lihat Proyek</span> <span>↗</span></a>
+          <a class="btn btn-ghost" href="#about"><span data-id="moreAbout">Kenali Saya</span> <span>↓</span></a>
+        </div>
+      </div>
+      <div class="scroll-note">SCROLL TO EXPLORE&nbsp; ↓</div>
+    </section>
+
+    <section id="about">
+      <div class="section-head reveal">
+        <div class="section-kicker" data-id="aboutKicker">WHO I AM</div>
+        <h2 data-id="aboutTitle">Tentang Saya</h2>
+        <p data-id="aboutSub">Sedikit cerita tentang saya dan apa yang saya sukai.</p>
+      </div>
+      <article class="about-card reveal">
+        <h3><span class="gradient-text">SENZ</span> — Digital Creator</h3>
+        <div class="rule"></div>
+        <p data-id="aboutP1">Halo! Saya SENZ. Saya tertarik pada dunia digital, teknologi, desain, dan pengembangan berbagai proyek kreatif.</p>
+        <p data-id="aboutP2">Saya senang mencoba hal baru, bereksperimen dengan ide, dan belajar membuat sesuatu yang bukan hanya menarik dilihat, tetapi juga nyaman digunakan.</p>
+      </article>
+      <div class="stats reveal">
+        <div class="stat"><strong>Creative</strong><span data-id="stat1">Selalu eksplorasi ide</span></div>
+        <div class="stat"><strong>Learning</strong><span data-id="stat2">Terus berkembang</span></div>
+        <div class="stat"><strong>Digital</strong><span data-id="stat3">Membangun karya online</span></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head reveal">
+        <div class="section-kicker" data-id="projectKicker">SELECTED WORK</div>
+        <h2 data-id="projectTitle">Proyek Pilihan</h2>
+        <p data-id="projectSub">Beberapa hal yang sedang saya bangun dan eksplorasi.</p>
+      </div>
+      <div class="projects">
+        <article class="project-card reveal"><div class="project-icon">✦</div><h3 data-id="proj1Title">SENZ Portfolio</h3><p data-id="proj1Desc">Website personal untuk memperkenalkan profil, karya, dan identitas digital saya.</p><div class="project-tag">WEB DESIGN · 01</div></article>
+        <article class="project-card reveal"><div class="project-icon">⚔</div><h3 data-id="proj2Title">Minecraft Project</h3><p data-id="proj2Desc">Eksplorasi dunia Minecraft, server survival, fitur RPG, dan pengalaman bermain komunitas.</p><div class="project-tag">GAMING · 02</div></article>
+        <article class="project-card reveal"><div class="project-icon">◈</div><h3 data-id="proj3Title">Creative Experiments</h3><p data-id="proj3Desc">Eksperimen visual, konten digital, dan ide-ide kreatif yang terus berkembang.</p><div class="project-tag">CREATIVE · 03</div></article>
+      </div>
+    </section>
+
+    <section id="social">
+      <div class="section-head reveal">
+        <div class="section-kicker" data-id="connectKicker">LET'S CONNECT</div>
+        <h2 data-id="connectTitle">Temukan Saya</h2>
+        <p data-id="connectSub">Terhubung dan ikuti aktivitas saya di platform berikut.</p>
+      </div>
+      <div class="socials reveal">
+        <a class="social-link" href="https://www.youtube.com/" target="_blank" rel="noreferrer"><span class="social-icon">▶</span><span><strong>YouTube</strong><small>@SENZ</small></span></a>
+        <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noreferrer"><span class="social-icon">♪</span><span><strong>TikTok</strong><small>@SENZ</small></span></a>
+        <a class="social-link" href="https://discord.com/" target="_blank" rel="noreferrer"><span class="social-icon">◉</span><span><strong>Discord</strong><small>Connect with me</small></span></a>
+        <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer"><span class="social-icon">◎</span><span><strong>Instagram</strong><small>@SENZ</small></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> SENZ. <span data-id="footer">Dibuat dengan kreativitas.</span></footer>
+
+  <script>
+    const body = document.body;
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const savedTheme = localStorage.getItem('senz-theme');
+    if (savedTheme) body.dataset.theme = savedTheme;
+    function updateThemeIcon() { themeIcon.textContent = body.dataset.theme === 'light' ? '☾' : '☼'; }
+    updateThemeIcon();
+    themeBtn.addEventListener('click', () => {
+      body.dataset.theme = body.dataset.theme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('senz-theme', body.dataset.theme);
+      updateThemeIcon();
+    });
+
+    const translations = {
+      id: {
+        navAbout:'Tentang Saya', navProjects:'Proyek', navSocial:'Media Sosial', eyebrow:'PORTOFOLIO PERSONAL',
+        heroHello:'Halo, saya', heroDesc:'Kreator digital yang suka membangun ide menjadi sesuatu yang nyata. Jelajahi profil, karya, dan hal-hal yang sedang saya kerjakan.',
+        viewWork:'Lihat Proyek', moreAbout:'Kenali Saya', aboutKicker:'WHO I AM', aboutTitle:'Tentang Saya',
+        aboutSub:'Sedikit cerita tentang saya dan apa yang saya sukai.', aboutP1:'Halo! Saya SENZ. Saya tertarik pada dunia digital, teknologi, desain, dan pengembangan berbagai proyek kreatif.',
+        aboutP2:'Saya senang mencoba hal baru, bereksperimen dengan ide, dan belajar membuat sesuatu yang bukan hanya menarik dilihat, tetapi juga nyaman digunakan.',
+        stat1:'Selalu eksplorasi ide', stat2:'Terus berkembang', stat3:'Membangun karya online',
+        projectKicker:'SELECTED WORK', projectTitle:'Proyek Pilihan', projectSub:'Beberapa hal yang sedang saya bangun dan eksplorasi.',
+        proj1Title:'SENZ Portfolio', proj1Desc:'Website personal untuk memperkenalkan profil, karya, dan identitas digital saya.',
+        proj2Title:'Minecraft Project', proj2Desc:'Eksplorasi dunia Minecraft, server survival, fitur RPG, dan pengalaman bermain komunitas.',
+        proj3Title:'Creative Experiments', proj3Desc:'Eksperimen visual, konten digital, dan ide-ide kreatif yang terus berkembang.',
+        connectKicker:"LET'S CONNECT", connectTitle:'Temukan Saya', connectSub:'Terhubung dan ikuti aktivitas saya di platform berikut.', footer:'Dibuat dengan kreativitas.'
+      },
+      en: {
+        navAbout:'About Me', navProjects:'Projects', navSocial:'Social Media', eyebrow:'PERSONAL PORTFOLIO',
+        heroHello:"Hello, I'm", heroDesc:'A digital creator who enjoys turning ideas into something real. Explore my profile, work, and the things I am building.',
+        viewWork:'View Projects', moreAbout:'About Me', aboutKicker:'WHO I AM', aboutTitle:'About Me',
+        aboutSub:'A little story about me and what I enjoy.', aboutP1:"Hi! I'm SENZ. I'm interested in the digital world, technology, design, and building creative projects.",
+        aboutP2:'I enjoy trying new things, experimenting with ideas, and learning to create things that are not only visually appealing but also comfortable to use.',
+        stat1:'Always exploring ideas', stat2:'Keep growing', stat3:'Building online projects',
+        projectKicker:'SELECTED WORK', projectTitle:'Featured Projects', projectSub:'A few things I am building and exploring.',
+        proj1Title:'SENZ Portfolio', proj1Desc:'A personal website to introduce my profile, work, and digital identity.',
+        proj2Title:'Minecraft Project', proj2Desc:'Exploring Minecraft worlds, survival servers, RPG features, and community gameplay.',
+        proj3Title:'Creative Experiments', proj3Desc:'Visual experiments, digital content, and creative ideas in progress.',
+        connectKicker:"LET'S CONNECT", connectTitle:'Find Me Online', connectSub:'Connect and follow what I do on these platforms.', footer:'Made with creativity.'
+      }
+    };
+    let language = 'id';
+    const langBtn = document.getElementById('langBtn');
+    langBtn.addEventListener('click', () => {
+      language = language === 'id' ? 'en' : 'id';
+      document.documentElement.lang = language;
+      document.querySelectorAll('[data-id]').forEach(el => {
+        const key = el.dataset.id;
+        if (translations[language][key]) el.textContent = translations[language][key];
+      });
+      langBtn.innerHTML = '◎ &nbsp; ' + language.toUpperCase();
+    });
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
